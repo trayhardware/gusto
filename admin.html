@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جوستو — لوحة الأدمن</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Lalezar&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin">
+
+<!-- ============ اللوجين ============ -->
+<div id="login-view" class="a-login">
+  <div class="a-card">
+    <h1>جوستو</h1>
+    <p>لوحة إدارة المطعم. الدخول للإدارة بس.</p>
+    <form id="login-form" novalidate>
+      <label class="a-field"><span>الإيميل</span><input type="email" id="l-email" autocomplete="username" placeholder="admin@example.com"></label>
+      <label class="a-field"><span>الباسورد</span><input type="password" id="l-pass" autocomplete="current-password" placeholder="••••••••"></label>
+      <button class="a-btn primary" style="width:100%" id="l-submit" type="submit">دخول</button>
+      <div class="a-err" id="l-err"></div>
+    </form>
+    <p class="a-hint" style="margin-top:14px" id="login-hint">لوجين الأدمن بيتعمل من Supabase: Authentication ← Users ← Add user.</p>
+  </div>
+</div>
+
+<!-- ============ اللوحة ============ -->
+<div id="app-view" class="hidden">
+  <div class="a-top">
+    <div class="wrap inner">
+      <div style="display:flex;align-items:center;gap:14px">
+        <a class="a-logo" href="#" onclick="return false">جوستو</a>
+        <span class="a-user" id="who"></span>
+      </div>
+      <div class="a-row">
+        <button class="a-btn sm" id="refresh-btn" type="button">تحديث</button>
+        <button class="a-btn sm" id="logout-btn" type="button">خروج</button>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="a-tabs">
+        <button class="a-tab active" data-panel="orders" type="button">الطلبات <span class="pill" id="orders-pill">0</span></button>
+        <button class="a-tab" data-panel="products" type="button">المنتجات</button>
+        <button class="a-tab" data-panel="settings" type="button">الإعدادات</button>
+        <button class="a-tab" data-panel="invoice" type="button">الفاتورة</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="a-banner hidden" id="demo-banner">
+      وضع العرض: البيانات بتتخزن على المتصفح بس، ومفيش Supabase موصول. المنيو والأسعار هنا للتجربة.
+    </div>
+
+    <!-- ===== الطلبات ===== -->
+    <section class="a-panel active" id="panel-orders">
+      <div class="a-tabs" style="padding-top:0;margin-bottom:12px" id="order-filters">
+        <button class="a-tab active" data-filter="new" type="button">جديد</button>
+        <button class="a-tab" data-filter="review" type="button">بانتظار الدفع</button>
+        <button class="a-tab" data-filter="active" type="button">جاري</button>
+        <button class="a-tab" data-filter="done" type="button">تم</button>
+        <button class="a-tab" data-filter="canceled" type="button">ملغي</button>
+      </div>
+      <div class="a-orders" id="orders-list"></div>
+      <p class="a-hint" id="orders-empty" style="margin-top:12px;display:none">مفيش طلبات في التاب ده.</p>
+    </section>
+
+    <!-- ===== المنتجات ===== -->
+    <section class="a-panel" id="panel-products">
+      <div class="a-card">
+        <h3>إضافة صنف / تعديل</h3>
+        <form id="product-form">
+          <input type="hidden" id="p-id">
+          <div class="a-grid2">
+            <label class="a-field"><span>الاسم</span><input type="text" id="p-name" required></label>
+            <label class="a-field"><span>القسم</span><select id="p-cat"></select></label>
+            <label class="a-field"><span>السعر (ج.م)</span><input type="number" id="p-price" min="1" step="0.5" required></label>
+            <label class="a-field"><span>الحالة</span>
+              <select id="p-state">
+                <option value="active">ظاهر</option>
+                <option value="sold_out">خلص</option>
+                <option value="hidden">مخفي</option>
+              </select>
+            </label>
+          </div>
+          <label class="a-field"><span>الوصف</span><input type="text" id="p-desc" maxlength="120"></label>
+          <div class="a-grid2">
+            <label class="a-field"><span>الملصق</span>
+              <select id="p-badge">
+                <option value="">بدون</option>
+                <option value="جديد">جديد</option>
+                <option value="الأكثر طلبًا">الأكثر طلبًا</option>
+                <option value="حار">حار</option>
+              </select>
+            </label>
+            <label class="a-field"><span>مميز في الرئيسية</span>
+              <select id="p-featured"><option value="0">لا</option><option value="1">نعم</option></select>
+            </label>
+          </div>
+          <label class="a-field"><span>صورة الصنف</span><input type="file" id="p-image" accept="image/*" class="file-input"><span class="file-hint" id="p-image-hint">مفيش صورة مختارة</span></label>
+          <div class="a-row">
+            <button class="a-btn primary" type="submit" id="p-save">حفظ الصنف</button>
+            <button class="a-btn" type="button" id="p-reset">صنف جديد</button>
+          </div>
+        </form>
+      </div>
+      <div class="a-card" style="margin-top:12px">
+        <div class="a-scroll">
+          <table class="a-table">
+            <thead><tr><th>الصورة</th><th>الاسم</th><th>القسم</th><th>السعر</th><th>الحالة</th><th></th></tr></thead>
+            <tbody id="products-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== الإعدادات ===== -->
+    <section class="a-panel" id="panel-settings">
+      <div class="a-card">
+        <h3>بيانات المطعم والدفع</h3>
+        <form id="settings-form">
+          <div class="a-grid2">
+            <label class="a-field"><span>اسم المطعم</span><input type="text" id="s-name"></label>
+            <label class="a-field"><span>تليفون المطعم</span><input type="tel" id="s-phone"></label>
+            <label class="a-field"><span>المدينة</span><input type="text" id="s-city"></label>
+            <label class="a-field"><span>رقم فودافون كاش</span><input type="tel" id="s-vodafone"></label>
+            <label class="a-field"><span>عنوان إنستا باي</span><input type="text" id="s-instapay"></label>
+            <label class="a-field"><span>الكاش عند الاستلام</span>
+              <select id="s-cod"><option value="1">مفتوح</option><option value="0">مقفول</option></select>
+            </label>
+            <label class="a-field"><span>فتح الساعة</span><input type="time" id="s-open"></label>
+            <label class="a-field"><span>قفل الساعة</span><input type="time" id="s-close"></label>
+            <label class="a-field"><span>توصيل مجاني فوق (0 = مقفول)</span><input type="number" id="s-free" min="0" step="5"></label>
+            <label class="a-field"><span>مقفول مؤقتًا</span>
+              <select id="s-closed"><option value="0">لا، شغال</option><option value="1">آه، مقفول</option></select>
+            </label>
+            <label class="a-field"><span>نص لينك الفوتر (اختياري)</span><input type="text" id="s-footer-text" placeholder="مثال: صفحتنا"></label>
+            <label class="a-field"><span>لينك الفوتر (اختياري)</span><input type="text" id="s-footer-url" placeholder="https://..."></label>
+          </div>
+          <button class="a-btn primary" type="submit">حفظ الإعدادات</button>
+        </form>
+      </div>
+
+      <div class="a-card">
+        <h3>مناطق التوصيل</h3>
+        <div id="zones-editor"></div>
+        <div class="a-row" style="margin-top:10px">
+          <button class="a-btn" type="button" id="zone-add">إضافة منطقة</button>
+          <button class="a-btn primary" type="button" id="zone-save">حفظ المناطق</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== الفاتورة ===== -->
+    <section class="a-panel" id="panel-invoice">
+      <div class="a-card no-print">
+        <h3>فاتورة للطباعة (80mm)</h3>
+        <div class="a-row">
+          <select id="invoice-order" style="max-width:320px"></select>
+          <button class="a-btn primary" type="button" id="invoice-print">طباعة</button>
+        </div>
+        <p class="a-hint" style="margin-top:8px">اطبع من المتصفح (Ctrl+P) واختار مقاس الرول 80mm.</p>
+      </div>
+      <div class="a-card" style="margin-top:12px">
+        <div id="invoice-print-area">
+          <div class="invoice-sheet" id="invoice-sheet"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ============ تفاصيل الطلب ============ -->
+<div class="modal-back hidden" id="order-modal">
+  <div class="modal" style="max-width:520px;max-height:88vh;overflow:auto" role="dialog" aria-modal="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h3 id="om-code">طلب</h3>
+      <button class="a-btn sm" type="button" id="om-close">إغلاق</button>
+    </div>
+    <div id="om-body" style="margin-top:10px"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="admin.js"></script>
+</body>
+</html>
