@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 470" width="400" height="470" role="img" aria-label="شيف جوستو">
+  <g stroke="#12203A" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+    <!-- الودان -->
+    <circle cx="118" cy="128" r="46" fill="#A9B6C7"/>
+    <circle cx="282" cy="128" r="46" fill="#A9B6C7"/>
+    <circle cx="118" cy="128" r="24" fill="#F7B733" stroke-width="7"/>
+    <circle cx="282" cy="128" r="24" fill="#F7B733" stroke-width="7"/>
+
+    <!-- الجسم -->
+    <path d="M132 300 q68 -34 136 0 l16 118 q-84 30 -168 0 z" fill="#14488F"/>
+    <path d="M152 312 h96 v92 q-48 14 -96 0 z" fill="#FFFCF5"/>
+    <path d="M168 322 v70 M232 322 v70" stroke-width="6" stroke="#C9D2DE"/>
+
+    <!-- الرأس -->
+    <ellipse cx="200" cy="210" rx="92" ry="82" fill="#A9B6C7"/>
+    <ellipse cx="200" cy="248" rx="52" ry="38" fill="#E7EDF5"/>
+    <circle cx="200" cy="232" r="13" fill="#F26B21"/>
+
+    <!-- الشنب -->
+    <path d="M200 250 q-34 26 -62 4 q22 -18 62 -14 z" fill="#E7EDF5"/>
+    <path d="M200 250 q34 26 62 4 q-22 -18 -62 -14 z" fill="#E7EDF5"/>
+
+    <!-- العينين -->
+    <circle cx="170" cy="196" r="12" fill="#12203A" stroke="none"/>
+    <circle cx="230" cy="196" r="12" fill="#12203A" stroke="none"/>
+    <circle cx="174" cy="192" r="4" fill="#FFFCF5" stroke="none"/>
+    <circle cx="234" cy="192" r="4" fill="#FFFCF5" stroke="none"/>
+
+    <!-- ابتسامة -->
+    <path d="M186 268 q14 12 28 0" fill="none" stroke-width="7"/>
+
+    <!-- قبعة الشيف -->
+    <path d="M136 152 q-14 -46 30 -54 q6 -40 46 -34 q22 -30 54 -4 q40 4 30 52 q24 16 6 40 z" fill="#FFFCF5"/>
+    <rect x="130" y="150" width="140" height="26" rx="8" fill="#FFFCF5"/>
+    <path d="M146 156 h108" stroke-width="6" stroke="#C9D2DE"/>
+
+    <!-- الإيد الشمال -->
+    <path d="M136 330 q-46 4 -54 40 q-6 26 18 30" fill="#A9B6C7"/>
+    <!-- الإيد اليمين ومضرب البيض -->
+    <path d="M264 330 q46 2 56 34" fill="none"/>
+    <path d="M318 360 l-6 34" stroke-width="12" stroke="#C9D2DE"/>
+    <path d="M300 392 q18 46 6 62 M312 394 q26 40 20 60 M288 392 q-6 44 6 62" fill="none" stroke-width="7" stroke="#C9D2DE"/>
+
+    <!-- الرجلين -->
+    <ellipse cx="164" cy="424" rx="34" ry="16" fill="#F26B21"/>
+    <ellipse cx="236" cy="424" rx="34" ry="16" fill="#F26B21"/>
+  </g>
+</svg>

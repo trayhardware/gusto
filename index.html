@@ -17,7 +17,7 @@
 
 <header class="site-header">
   <div class="wrap inner">
-    <a class="logo" href="#/">جوس<span>تو</span></a>
+    <a class="logo" href="#/" aria-label="جوستو، الطبخ للجميع"><span class="logo-word">جوستو</span><span class="logo-tag">الطبخ للجميع</span></a>
     <nav class="nav-links">
       <a href="#menu">المنيو</a>
       <a href="#delivery">الدليفري</a>
@@ -31,72 +31,78 @@
 </header>
 
 <div class="status-bar" id="status-bar">
-  <span class="dot"></span><span id="status-text">جاري التحقق من المواعيد…</span>
+  <span class="dot"></span><span id="status-text">بنشوف المواعيد…</span>
 </div>
 
 <main>
-  <!-- ============ الرئيسية والمنيو ============ -->
+  <!-- ============ الرئيسية ============ -->
   <section class="view active" id="view-home">
-    <div class="hero">
+    <div class="banner">
       <div class="wrap inner">
         <div>
-          <h1>صاروخ بطاطس يستاهل تعطّل حالك</h1>
-          <p class="sub">بيتحضّر بعد ما تطلب، مش قبله. بطاطس سخنة، جبنة سايحة، وتوست على الصاج.</p>
+          <span class="kicker">صواريخ وتوستات · بنحضّر بعد ما تطلب</span>
+          <h1>صاروخ بطاطس<br><em>يستاهل تعطّل حالك</em></h1>
+          <p class="sub">بطاطس سخنة، جبنة سايحة، وتوست على الصاج. من مطبخ جوستو لكل الناس.</p>
           <div class="actions">
             <a class="btn" href="#menu">اطلب دلوقتي</a>
             <a class="btn ghost" href="#delivery">شوف الدليفري</a>
           </div>
         </div>
-        <div class="hero-media">
-          <img id="hero-img" alt="صاروخ بطاطس من جوستو" src="img/fries-cheese.svg">
-          <span class="hero-sticker">الأكثر طلبًا</span>
-        </div>
+        <img class="chef-hero" src="img/chef.svg" alt="شيف جوستو">
       </div>
     </div>
 
-    <div class="section" id="featured-section">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 class="scratch">الأكثر طلبًا<svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 Q 30 1 60 6 T 120 6 T 198 4" fill="none" stroke="#D93A22" stroke-width="3" stroke-linecap="round"/></svg></h2>
-          <p>4 أصناف الناس بترجع عشانها</p>
-        </div>
-        <div class="featured-row" id="featured-row"></div>
+    <div class="marquee">
+      <div class="track">
+        <span>بيتحضّر بعد الطلب</span><span>توصيل في حدود نص ساعة</span><span>فودافون كاش وإنستا باي</span><span>كاش عند الاستلام</span>
+        <span>بيتحضّر بعد الطلب</span><span>توصيل في حدود نص ساعة</span><span>فودافون كاش وإنستا باي</span><span>كاش عند الاستلام</span>
       </div>
     </div>
 
-    <div class="section alt" id="menu">
+    <section class="board" id="featured-section">
       <div class="wrap">
-        <div class="section-head">
-          <h2 class="scratch">المنيو<svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 Q 30 1 60 6 T 120 6 T 198 4" fill="none" stroke="#D93A22" stroke-width="3" stroke-linecap="round"/></svg></h2>
+        <div class="board-head">
+          <h2 class="scratch"><span class="n">01</span>الناس بترجع عشان</h2>
+          <p>أصناف بتتطلب كل يوم</p>
+        </div>
+        <div class="spot-row" id="featured-row"></div>
+      </div>
+    </section>
+
+    <section class="menu-board" id="menu">
+      <div class="wrap">
+        <div class="board-head">
+          <h2 class="scratch"><span class="n">02</span>المنيو</h2>
           <p id="menu-count"></p>
         </div>
         <div class="chips" id="cat-chips"></div>
         <div id="menu-sections"></div>
       </div>
-    </div>
+    </section>
 
-    <div class="section" id="delivery">
+    <section class="banner banner--yellow" id="delivery">
       <div class="wrap">
-        <div class="section-head">
-          <h2 class="scratch">بيوصل لحد باب البيت<svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 Q 30 1 60 6 T 120 6 T 198 4" fill="none" stroke="#D93A22" stroke-width="3" stroke-linecap="round"/></svg></h2>
-          <p id="delivery-hours"></p>
+        <div class="board-head">
+          <h2 class="scratch"><span class="n">03</span>بيوصل لحد باب البيت</h2>
+          <p id="delivery-hours" style="color:var(--ink);font-weight:700"></p>
         </div>
+        <div class="big-stats" id="big-stats"></div>
         <div class="delivery-list" id="delivery-list"></div>
-        <p style="margin-top:12px;font-size:13px;color:var(--muted)" id="delivery-note"></p>
+        <p id="delivery-note" style="font-size:13px;margin-top:12px;color:#4A4331"></p>
       </div>
-    </div>
+    </section>
 
-    <div class="section" id="app">
+    <section class="section" id="app">
       <div class="wrap">
         <div class="app-card">
           <div>
             <h2>نزّل تطبيق جوستو على موبايلك</h2>
-            <p>بيفتح أسرع، ومش محتاج تدور على الموقع كل مرة.</p>
+            <p>بيفتح أسرع، ومش محتاج تدوّر على الموقع كل مرة.</p>
           </div>
           <button class="btn" id="install-app" type="button" hidden>نزّل التطبيق</button>
         </div>
       </div>
-    </div>
+    </section>
   </section>
 
   <!-- ============ السلة ============ -->
@@ -122,16 +128,16 @@
         <h2>بيانات الطلب</h2>
       </div>
       <form id="checkout-form" novalidate>
-        <div class="a-card" style="background:var(--white);border:2px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:14px;margin-bottom:12px">
-          <h3 style="font-family:var(--font-body);font-weight:700;font-size:15px;margin-bottom:8px">نوع الطلب</h3>
+        <div style="background:var(--white);border:3px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:14px;margin-bottom:12px">
+          <h3 style="font-family:var(--font-body);font-weight:700;font-size:15px;margin-bottom:8px">هتستلم إزاي؟</h3>
           <div class="pay-options" id="type-options">
             <label class="pay-opt sel"><input type="radio" name="otype" value="delivery" checked><span><span class="po-name">توصيل</span><span class="po-note" style="display:block">لحد باب البيت</span></span></label>
-            <label class="pay-opt"><input type="radio" name="otype" value="pickup"><span><span class="po-name">استلام من الفرع</span><span class="po-note" style="display:block">من غير مصاري توصيل</span></span></label>
+            <label class="pay-opt"><input type="radio" name="otype" value="pickup"><span><span class="po-name">استلام من الفرع</span><span class="po-note" style="display:block">من غير مصاريف توصيل</span></span></label>
           </div>
         </div>
 
-        <label class="field"><span>الاسم</span><input type="text" id="f-name" autocomplete="name" placeholder="اسمك"><div class="err">اكتب اسمك (حرفين على الأقل)</div></label>
-        <label class="field"><span>الموبايل</span><input type="tel" id="f-phone" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx"><div class="err">رقم مصري 11 رقم يبدأ بـ01</div></label>
+        <label class="field"><span>اسمك</span><input type="text" id="f-name" autocomplete="name" placeholder="اكتب اسمك"><div class="err">اكتب اسمك (حرفين على الأقل)</div></label>
+        <label class="field"><span>رقم الموبايل</span><input type="tel" id="f-phone" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx"><div class="err">رقم مصري 11 رقم يبدأ بـ01</div></label>
 
         <div id="delivery-fields">
           <label class="field"><span>منطقة التوصيل</span><select id="f-zone"></select><div class="err">اختار منطقتك</div></label>
@@ -143,19 +149,19 @@
           <label class="field"><span>أقرب علامة</span><input type="text" id="f-landmark" placeholder="جنب صيدلية النور"><div class="err">اكتب أقرب علامة، الدليفري محتاجها</div></label>
         </div>
 
-        <label class="field"><span>ملاحظات (اختياري)</span><textarea id="f-notes" maxlength="200" placeholder="مثال: بدون مخلل، الجرس مايشتغلش"></textarea></label>
+        <label class="field"><span>ملاحظات (لو فيه)</span><textarea id="f-notes" maxlength="200" placeholder="مثال: بدون مخلل، الجرس مايشتغلش"></textarea></label>
 
-        <h3 style="font-family:var(--font-body);font-weight:700;font-size:15px;margin:18px 0 8px">الدفع</h3>
+        <h3 style="font-family:var(--font-body);font-weight:700;font-size:15px;margin:18px 0 8px">تدفع إزاي؟</h3>
         <div class="pay-options" id="pay-options">
           <label class="pay-opt sel"><input type="radio" name="pmethod" value="vodafone_cash" checked><span><span class="po-name">فودافون كاش</span><span class="po-note" style="display:block">حوّل وبعدها اكتب بيانات التحويل</span></span></label>
-          <label class="pay-opt"><input type="radio" name="pmethod" value="instapay"><span><span class="po-name">إنستا باي</span><span class="po-note" style="display:block">تحويل على عنوان المطعم</span></span></label>
+          <label class="pay-opt"><input type="radio" name="pmethod" value="instapay"><span><span class="po-name">إنستا باي</span><span class="po-note" style="display:block">تحويل على حساب المطعم</span></span></label>
           <label class="pay-opt" id="cod-opt"><input type="radio" name="pmethod" value="cash_on_delivery"><span><span class="po-name">كاش عند الاستلام</span><span class="po-note" style="display:block">تدفع للمندوب</span></span></label>
         </div>
 
         <div class="totals" style="margin-top:14px" id="checkout-totals"></div>
         <div class="notice hidden" id="checkout-notice"><span id="checkout-notice-text"></span></div>
         <div style="margin:16px 0 30px">
-          <button class="btn full" id="place-order" type="submit">تأكيد الطلب</button>
+          <button class="btn full" id="place-order" type="submit">أكّد الطلب</button>
         </div>
       </form>
     </div>
@@ -183,9 +189,9 @@
 
       <form id="pay-form" novalidate>
         <label class="field"><span>الرقم اللي حوّلت منه</span><input type="tel" id="p-sender" inputmode="numeric" placeholder="01xxxxxxxxx"><div class="err">اكتب رقم المحفظة اللي حوّلت منها</div></label>
-        <label class="field"><span>رقم عملية التحويل</span><input type="text" id="p-ref" placeholder="رقم العملية من رسالة فودافون"><div class="err">اكتب رقم العملية (6 حروف/أرقام على الأقل)</div></label>
-        <label class="field"><span>صورة التحويل (اختياري)</span><input type="file" id="p-proof" accept="image/*" class="file-input"><span class="file-hint" id="p-proof-hint">مفيش صورة مختارة</span></label>
-        <button class="btn full" id="pay-submit" type="submit">أرسلت التحويل</button>
+        <label class="field"><span>رقم عملية التحويل</span><input type="text" id="p-ref" placeholder="الرقم اللي في رسالة فودافون"><div class="err">اكتب رقم العملية (6 حروف أو أرقام على الأقل)</div></label>
+        <label class="field"><span>صورة التحويل (لو معاك)</span><input type="file" id="p-proof" accept="image/*" class="file-input"><span class="file-hint" id="p-proof-hint">مفيش صورة مختارة</span></label>
+        <button class="btn full" id="pay-submit" type="submit">أنا حوّلت</button>
       </form>
       <p style="font-size:13px;color:var(--muted);margin:14px 0 30px" id="pay-support"></p>
     </div>
@@ -196,7 +202,7 @@
     <div class="wrap">
       <div class="view-head">
         <a class="back" href="#/">← المنيو</a>
-        <h2>متابعة الطلب</h2>
+        <h2>طلبي فين؟</h2>
       </div>
       <div id="track-body"></div>
     </div>
@@ -205,7 +211,14 @@
 
 <footer class="site-footer" id="site-footer">
   <div class="wrap inner">
-    <span>© 2026 جوستو</span>
+    <div style="display:flex;align-items:center;gap:10px">
+      <img class="chef-foot" src="img/chef.svg" alt="">
+      <div>
+        <div class="logo logo--light"><span class="logo-word">جوستو</span><span class="logo-tag">الطبخ للجميع</span></div>
+        <div style="font-size:12px;opacity:.7">الطبخ للجميع</div>
+      </div>
+    </div>
+    <span style="font-size:12px;opacity:.7">© 2026 جوستو</span>
     <span id="footer-credit-wrap" class="hidden"><a id="footer-credit" href="#" target="_blank" rel="noopener"></a></span>
   </div>
 </footer>

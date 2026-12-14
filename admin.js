@@ -560,7 +560,7 @@
         '<label class="a-field"><span>أقل طلب</span><input type="number" data-zf="min_order" min="0" step="5" value="' + esc(z.min_order) + '"></label>' +
         '<label class="a-field"><span>الوقت المتوقع (دقيقة)</span><input type="number" data-zf="eta_minutes" min="5" step="5" value="' + esc(z.eta_minutes) + '"></label>' +
       "</div>";
-    }).join("") || '<p class="a-hint">مفيش مناطق. اضغط "إضافة منطقة".</p>';
+    }).join("") || '<p class="a-hint">مفيش مناطق. دوس "إضافة منطقة".</p>';
   }
 
   function collectZones() {
@@ -726,7 +726,7 @@
   function boot() {
     wire();
     if (DEMO_MODE) {
-      $("#login-hint").textContent = "وضع العرض شغال: اضغط دخول بأي إيميل وباسورد، أو سيبهم فاضيين.";
+      $("#login-hint").textContent = "وضع العرض شغال: دوس دخول بأي إيميل وباسورد، أو سيبهم فاضيين.";
       $("#l-email").value = "demo@gusto.local";
       $("#l-pass").value = "demo1234";
       if (location.search.indexOf("enter") >= 0) showApp();
