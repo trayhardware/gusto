@@ -53,6 +53,10 @@
   }
   function storeStatus() {
     var st = state.data.settings || {};
+    if (DEMO_MODE) {
+      var z = (state.data.zones || [])[0];
+      return { open: true, label: "المطعم شغال — وضع تجريبي، والطلبات مش بتوصل لحد" + (z ? " · التوصيل حوالي " + z.eta_minutes + " دقيقة" : "") };
+    }
     if (String(st.is_closed) === "1") return { open: false, label: "المطعم مقفول مؤقتًا، بنرجع قريب" };
     var now = nowCairo();
     var mins = now.getHours() * 60 + now.getMinutes();
@@ -729,8 +733,23 @@
       $("#pay-code").textContent = order.code;
       $("#pay-amount").textContent = money(order.total);
       var isVodafone = order.payment_method === "vodafone_cash";
+      var target = isVodafone ? settingsValue("vodafone_cash", "") : settingsValue("instapay", "");
+      var copyBtn = $("#copy-pay");
       $("#pay-method-label").textContent = isVodafone ? "رقم فودافون كاش" : "عنوان إنستا باي";
-      $("#pay-target").textContent = isVodafone ? settingsValue("vodafone_cash", "لسه ماتحددش") : settingsValue("instapay", "لسه ماتحددش");
+
+      if (DEMO_MODE) {
+        $("#pay-target").textContent = "رقم التحويل هيتحدد بعد ربط حساب المطعم";
+        $("#pay-target").classList.add("note");
+        copyBtn.disabled = true;
+        copyBtn.textContent = "مش متاح";
+        $("#pay-help").textContent = "دي نسخة تجريبية، فمفيش تحويل حقيقي. لما المطعم يربط حسابه، الرقم بيظهر هنا والتحويل بيتأكد من لوحة الأدمن.";
+        $("#pay-support").textContent = "أي بيانات تحويل بتتكتب هنا مش بتتبعت لأي حد في وضع العرض.";
+        return;
+      }
+
+      $("#pay-target").textContent = target || "لسه ماتحددش";
+      copyBtn.disabled = !target;
+      copyBtn.textContent = target ? "انسخ" : "مش متاح";
       $("#pay-help").textContent = isVodafone
         ? "حوّل المبلغ على الرقم ده من محفظتك، وبعدها اكتب بيانات التحويل تحت."
         : "حوّل المبلغ على عنوان إنستا باي ده، وبعدها اكتب بيانات التحويل تحت.";
@@ -1006,6 +1025,10 @@
       wire();
       setupInstall();
       route();
+      if (DEMO_MODE) {
+        var dbar = $("#demo-bar");
+        if (dbar) dbar.classList.remove("hidden");
+      }
       var codEnabled = String(settingsValue("cod_enabled", "1")) !== "0";
       if (!codEnabled) {
         var cod = $("#cod-opt");
